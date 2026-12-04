@@ -23,8 +23,9 @@ initStudy(
 - directory:
 
   Path to a directory that will be used as the root folder for the
-  study. If it does not exist, it will be created. The directory must be
-  empty if it already exists.
+  study. If it does not exist, it will be created. The directory may
+  contain files. Existing files that would be replaced are listed and
+  require confirmation before initialization continues.
 
 - diagnostics:
 
@@ -83,11 +84,11 @@ library(OmopStudyBuilder)
 # Create a study called "SampleStudy" in a temporary directory
 study_root <- file.path(tempdir(), "SampleStudy")
 initStudy(study_root)
-#> ✔ /tmp/RtmpCTd4Rd/SampleStudy prepared as root folder for study.
-#> ✔ /tmp/RtmpCTd4Rd/SampleStudy/diagnosticsCode prepared for study diagnostics code
-#> ✔ /tmp/RtmpCTd4Rd/SampleStudy/diagnosticsShiny prepared for diagnostics shiny app
-#> ✔ /tmp/RtmpCTd4Rd/SampleStudy/studyCode prepared for study study code
-#> ✔ /tmp/RtmpCTd4Rd/SampleStudy/studyShiny prepared for study shiny app
+#> ✔ /tmp/RtmpmVIIid/SampleStudy prepared as root folder for study.
+#> ✔ /tmp/RtmpmVIIid/SampleStudy/diagnosticsCode prepared for study diagnostics code
+#> ✔ /tmp/RtmpmVIIid/SampleStudy/diagnosticsShiny prepared for diagnostics shiny app
+#> ✔ /tmp/RtmpmVIIid/SampleStudy/studyCode prepared for study study code
+#> ✔ /tmp/RtmpmVIIid/SampleStudy/studyShiny prepared for study shiny app
 
 # Inspect the top-level contents
 list.files(study_root)
@@ -100,11 +101,11 @@ initStudy(study_root2,
   studyTitle = "Diabetes Prevalence Study",
   studyLeads = "Dr. Smith, Dr. Jones"
 )
-#> ✔ /tmp/RtmpCTd4Rd/DiabetesStudy prepared as root folder for study.
-#> ✔ /tmp/RtmpCTd4Rd/DiabetesStudy/diagnosticsCode prepared for study diagnostics code
-#> ✔ /tmp/RtmpCTd4Rd/DiabetesStudy/diagnosticsShiny prepared for diagnostics shiny app
-#> ✔ /tmp/RtmpCTd4Rd/DiabetesStudy/studyCode prepared for study study code
-#> ✔ /tmp/RtmpCTd4Rd/DiabetesStudy/studyShiny prepared for study shiny app
+#> ✔ /tmp/RtmpmVIIid/DiabetesStudy prepared as root folder for study.
+#> ✔ /tmp/RtmpmVIIid/DiabetesStudy/diagnosticsCode prepared for study diagnostics code
+#> ✔ /tmp/RtmpmVIIid/DiabetesStudy/diagnosticsShiny prepared for diagnostics shiny app
+#> ✔ /tmp/RtmpmVIIid/DiabetesStudy/studyCode prepared for study study code
+#> ✔ /tmp/RtmpmVIIid/DiabetesStudy/studyShiny prepared for study shiny app
 
 if (FALSE) { # \dontrun{
 # Create study with GitHub integration (requires GITHUB_PAT)

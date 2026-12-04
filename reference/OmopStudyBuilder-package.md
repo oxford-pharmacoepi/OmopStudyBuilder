@@ -24,6 +24,9 @@ Useful links:
 
 Authors:
 
+- Folu Akintola <folu.akintola@ndorms.ox.ac.uk>
+  ([ORCID](https://orcid.org/0000-0002-0588-2298))
+
 - Edward Burn <edward.burn@ndorms.ox.ac.uk>
   ([ORCID](https://orcid.org/0000-0002-9286-1128))
 
