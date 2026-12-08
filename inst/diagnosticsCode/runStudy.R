@@ -11,11 +11,12 @@ logMessage("LOG CREATED")
 source(here("cohorts", "instantiateCohorts.R"))
 logMessage("Running PhenotypeDiagnostics")
 
-diagnostics <- phenotypeDiagnostics(cdm$study_cohorts,
-  survival = FALSE,
-  cohortSample = 20000,
-  matchedSample = NULL,
-  populationSample = NULL
+diagnostics <- phenotypeDiagnostics(
+  cohort = cdm$study_cohorts,
+  databaseDiagnostics = list(),
+  codelistDiagnostics = list(),
+  cohortDiagnostics = list(),
+  populationDiagnostics = list()
 )
 
 exportSummarisedResult(diagnostics,
