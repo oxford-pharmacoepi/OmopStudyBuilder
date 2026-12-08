@@ -84,11 +84,11 @@ library(OmopStudyBuilder)
 # Create a study called "SampleStudy" in a temporary directory
 study_root <- file.path(tempdir(), "SampleStudy")
 initStudy(study_root)
-#> ✔ /tmp/RtmpmVIIid/SampleStudy prepared as root folder for study.
-#> ✔ /tmp/RtmpmVIIid/SampleStudy/diagnosticsCode prepared for study diagnostics code
-#> ✔ /tmp/RtmpmVIIid/SampleStudy/diagnosticsShiny prepared for diagnostics shiny app
-#> ✔ /tmp/RtmpmVIIid/SampleStudy/studyCode prepared for study study code
-#> ✔ /tmp/RtmpmVIIid/SampleStudy/studyShiny prepared for study shiny app
+#> ✔ /tmp/Rtmp7JXKIA/SampleStudy prepared as root folder for study.
+#> ✔ /tmp/Rtmp7JXKIA/SampleStudy/diagnosticsCode prepared for study diagnostics code
+#> ✔ /tmp/Rtmp7JXKIA/SampleStudy/diagnosticsShiny prepared for diagnostics shiny app
+#> ✔ /tmp/Rtmp7JXKIA/SampleStudy/studyCode prepared for study study code
+#> ✔ /tmp/Rtmp7JXKIA/SampleStudy/studyShiny prepared for study shiny app
 
 # Inspect the top-level contents
 list.files(study_root)
@@ -101,11 +101,11 @@ initStudy(study_root2,
   studyTitle = "Diabetes Prevalence Study",
   studyLeads = "Dr. Smith, Dr. Jones"
 )
-#> ✔ /tmp/RtmpmVIIid/DiabetesStudy prepared as root folder for study.
-#> ✔ /tmp/RtmpmVIIid/DiabetesStudy/diagnosticsCode prepared for study diagnostics code
-#> ✔ /tmp/RtmpmVIIid/DiabetesStudy/diagnosticsShiny prepared for diagnostics shiny app
-#> ✔ /tmp/RtmpmVIIid/DiabetesStudy/studyCode prepared for study study code
-#> ✔ /tmp/RtmpmVIIid/DiabetesStudy/studyShiny prepared for study shiny app
+#> ✔ /tmp/Rtmp7JXKIA/DiabetesStudy prepared as root folder for study.
+#> ✔ /tmp/Rtmp7JXKIA/DiabetesStudy/diagnosticsCode prepared for study diagnostics code
+#> ✔ /tmp/Rtmp7JXKIA/DiabetesStudy/diagnosticsShiny prepared for diagnostics shiny app
+#> ✔ /tmp/Rtmp7JXKIA/DiabetesStudy/studyCode prepared for study study code
+#> ✔ /tmp/Rtmp7JXKIA/DiabetesStudy/studyShiny prepared for study shiny app
 
 if (FALSE) { # \dontrun{
 # Create study with GitHub integration (requires GITHUB_PAT)
