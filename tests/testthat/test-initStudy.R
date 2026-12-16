@@ -69,6 +69,26 @@ test_that("directory set up", {
   expect_true("studyShiny" %in% list.files(temp_dir_study))
 })
 
+test_that("initStudy can initialise renv in selected code projects", {
+  skip_if_not_installed("renv")
+
+  temp_dir <- here::here(tempdir(), omopgenerics::uniqueTableName())
+  original_wd <- getwd()
+  testthat::local_mocked_bindings(
+    init = function(project, load, restart) {
+      expect_equal(basename(project), "diagnosticsCode")
+      expect_false(load)
+      expect_false(restart)
+      setwd(project)
+    },
+    .package = "renv"
+  )
+
+  initStudy(temp_dir, diagnostics = TRUE, study = FALSE, renv = TRUE)
+
+  expect_identical(getwd(), original_wd)
+})
+
 test_that("INSTRUCTIONS.md is created with correct content", {
   # INSTRUCTIONS.md should be created with both diagnostics and study
   temp_dir_both <- here::here(tempdir(), omopgenerics::uniqueTableName())

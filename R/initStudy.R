@@ -11,6 +11,8 @@
 #'   If TRUE (the default), the function creates the `diagnosticsCode/`
 #'   and `diagnosticsShiny/` folders using the package templates.
 #'   If FALSE, these diagnostics folders are not created.
+#' @param renv If TRUE, initialise an `renv` project in each selected code
+#'   folder and create a lockfile from the packages used by its templates.
 #'
 #' @param study A single TRUE or FALSE value.
 #'   If TRUE (the default), the function creates the `studyCode/`
@@ -77,9 +79,11 @@ initStudy <- function(directory,
                       studyDescription = NULL,
                       repository = NULL,
                       organisation = NULL,
-                      private = TRUE) {
+                      private = TRUE,
+                      renv = FALSE) {
   omopgenerics::assertLogical(diagnostics, length = 1)
   omopgenerics::assertLogical(study, length = 1)
+  omopgenerics::assertLogical(renv, length = 1)
   omopgenerics::assertCharacter(studyTitle, length = 1, null = TRUE)
   omopgenerics::assertCharacter(studyLeads, length = 1, null = TRUE)
   omopgenerics::assertCharacter(studyDescription, length = 1, null = TRUE)
@@ -205,6 +209,28 @@ initStudy <- function(directory,
       to = directoryStudyShiny
     )
     cli::cli_alert_success("{.strong {directoryStudyShiny}} prepared for study shiny app")
+  }
+
+  if (isTRUE(renv)) {
+    rlang::check_installed("renv", reason = "to initialise study environments")
+    workingDirectory <- getwd()
+    on.exit(setwd(workingDirectory), add = TRUE)
+
+    if (isTRUE(diagnostics)) {
+      renv::init(
+        project = file.path(directory, "diagnosticsCode"),
+        load = FALSE,
+        restart = FALSE
+      )
+    }
+
+    if (isTRUE(study)) {
+      renv::init(
+        project = file.path(directory, "studyCode"),
+        load = FALSE,
+        restart = FALSE
+      )
+    }
   }
 
   # GitHub integration (optional)

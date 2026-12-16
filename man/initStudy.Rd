@@ -13,7 +13,8 @@ initStudy(
   studyDescription = NULL,
   repository = NULL,
   organisation = NULL,
-  private = TRUE
+  private = TRUE,
+  renv = FALSE
 )
 }
 \arguments{
@@ -50,6 +51,9 @@ repository under your personal account. Only used when \code{repository} is prov
 
 \item{private}{Logical. If TRUE (default), creates a private GitHub repository.
 Only used when \code{repository} is provided.}
+
+\item{renv}{If TRUE, initialise an `renv` project in each selected code
+folder and create a lockfile from the packages used by its templates.}
 }
 \value{
 Project directory will be created
