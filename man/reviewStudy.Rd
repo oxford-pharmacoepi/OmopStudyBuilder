@@ -24,3 +24,8 @@ Invisibly returns `NULL`. Called for its side effects of printing
 \description{
 Summarises the code and/or renv dependencies in a study directory.
 }
+\examples{
+library(OmopStudyBuilder)
+initStudy(here::here("MyStudy"), diagnostics = FALSE)
+reviewStudy(here::here("MyStudy", "studyCode"), dependencies = FALSE)
+}

@@ -32,3 +32,9 @@ Pushed image reference (invisibly)
 \description{
 Push a Docker image to Docker Hub
 }
+\examples{
+\dontrun{
+library(OmopStudyBuilder)
+pushDockerImage(repo = "username/my-study")
+}
+}
