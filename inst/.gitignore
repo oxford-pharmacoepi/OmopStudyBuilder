@@ -4,7 +4,9 @@
 
 # Session Data files
 .RData
-*.DS_Store
+
+# Macos files
+.DS_Store
 
 # User-specific files
 .Ruserdata
