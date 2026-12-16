@@ -53,7 +53,8 @@ Initializes git, creates .gitignore, commits all files, and pushes to GitHub.</p
 <span>  organisation <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  private <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  description <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  checklist <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  checklist <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  phenotyperSettings <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -85,6 +86,12 @@ under your personal account</p></dd>
 <dt id="arg-checklist">checklist<a class="anchor" aria-label="anchor" href="#arg-checklist"></a></dt>
 <dd><p>Logical. If TRUE (default), opens a GitHub issue on the new
 repository with a code review checklist</p></dd>
+
+
+<dt id="arg-phenotypersettings">phenotyperSettings<a class="anchor" aria-label="anchor" href="#arg-phenotypersettings"></a></dt>
+<dd><p>Logical. If TRUE (default), and the study directory
+contains a `diagnosticsCode/` folder, opens a GitHub issue listing the
+PhenotypeR diagnostics arguments that should be reviewed for this study</p></dd>
 
 </dl></div>
     <div class="section level2">

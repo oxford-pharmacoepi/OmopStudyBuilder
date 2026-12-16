@@ -13,7 +13,8 @@ linkGitHub(
   organisation = NULL,
   private = TRUE,
   description = NULL,
-  checklist = TRUE
+  checklist = TRUE,
+  phenotyperSettings = TRUE
 )
 ```
 
@@ -44,6 +45,13 @@ linkGitHub(
 
   Logical. If TRUE (default), opens a GitHub issue on the new repository
   with a code review checklist
+
+- phenotyperSettings:
+
+  Logical. If TRUE (default), and the study directory contains a
+  \`diagnosticsCode/\` folder, opens a GitHub issue listing the
+  PhenotypeR diagnostics arguments that should be reviewed for this
+  study
 
 ## Value
 
