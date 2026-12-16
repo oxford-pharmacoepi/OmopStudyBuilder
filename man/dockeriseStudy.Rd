@@ -32,3 +32,9 @@ Image name (invisibly - already printed to console)
 \description{
 Build a Docker image for an OMOP study
 }
+\examples{
+\dontrun{
+library(OmopStudyBuilder)
+dockeriseStudy(path = here::here("MyStudy", "studyCode"))
+}
+}

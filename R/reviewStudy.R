@@ -13,6 +13,10 @@
 #'   summaries to the console.
 #' @export
 #'
+#' @examples
+#' library(OmopStudyBuilder)
+#' initStudy(here::here("MyStudy"), diagnostics = FALSE)
+#' reviewStudy(here::here("MyStudy", "studyCode"), dependencies = FALSE)
 reviewStudy <- function(dir, code = TRUE, dependencies = TRUE, type = "analysis") {
   dir <- normalizePath(dir, mustWork = TRUE)
 

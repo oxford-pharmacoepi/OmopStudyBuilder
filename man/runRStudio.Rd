@@ -32,3 +32,9 @@ Container ID (invisibly)
 Note: The Docker image must include RStudio Server (i.e., be built with
 `dockeriseStudy(useRStudio = TRUE)` which uses a `rocker/rstudio` base image).
 }
+\examples{
+\dontrun{
+library(OmopStudyBuilder)
+runRStudio(image_name = "my-study")
+}
+}

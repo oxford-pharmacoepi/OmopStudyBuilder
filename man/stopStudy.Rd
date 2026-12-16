@@ -28,3 +28,9 @@ Stops containers started by \code{runStudy()} and/or \code{runRStudio()}.
 By default it stops containers for the image inferred from the current
 directory name.
 }
+\examples{
+\dontrun{
+library(OmopStudyBuilder)
+stopStudy(container = "my-study-container")
+}
+}

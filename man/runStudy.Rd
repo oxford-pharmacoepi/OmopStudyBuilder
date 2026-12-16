@@ -31,3 +31,9 @@ Exit status (0 = success, non-zero = failure)
 \description{
 Run study in automated mode with real-time log streaming
 }
+\examples{
+\dontrun{
+library(OmopStudyBuilder)
+runStudy(image_name = "my-study")
+}
+}

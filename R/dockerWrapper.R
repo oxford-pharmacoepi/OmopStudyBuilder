@@ -38,6 +38,12 @@ dockerQuery <- function(args) {
 #' @param all If TRUE, stops all running containers started by OmopStudyBuilder.
 #' @return TRUE if at least one container was stopped (invisibly)
 #' @export
+#'
+#' @examples
+#' \dontrun{
+#' library(OmopStudyBuilder)
+#' stopStudy(container = "my-study-container")
+#' }
 stopStudy <- function(container = NULL, image_name = NULL, mode = c("any", "rstudio", "run"), all = FALSE) {
   ensureDocker()
   mode <- match.arg(mode)
@@ -114,6 +120,12 @@ ensureDocker <- function() {
 #' @param github_token Optional GitHub token for installing GitHub packages during build
 #' @return Image name (invisibly - already printed to console)
 #' @export
+#'
+#' @examples
+#' \dontrun{
+#' library(OmopStudyBuilder)
+#' dockeriseStudy(path = here::here("MyStudy", "studyCode"))
+#' }
 dockeriseStudy <- function(image_name = NULL,
                            path = ".",
                            useRStudio = FALSE,
@@ -335,6 +347,12 @@ dockeriseStudy <- function(image_name = NULL,
 #' @param logout If TRUE, logs out after pushing
 #' @return Pushed image reference (invisibly)
 #' @export
+#'
+#' @examples
+#' \dontrun{
+#' library(OmopStudyBuilder)
+#' pushDockerImage(repo = "username/my-study")
+#' }
 pushDockerImage <- function(image_name = NULL,
                             repo,
                             tag = "latest",
@@ -557,6 +575,12 @@ verifyImageExists <- function(image_name, check_rstudio = FALSE) {
 #' @return Container ID (invisibly)
 #' @importFrom utils browseURL
 #' @export
+#'
+#' @examples
+#' \dontrun{
+#' library(OmopStudyBuilder)
+#' runRStudio(image_name = "my-study")
+#' }
 runRStudio <- function(image_name = NULL, results_path = "./results", env_file = NULL,
                        port = 8787, password = NULL) {
   ensureDocker()
@@ -642,6 +666,12 @@ runRStudio <- function(image_name = NULL, results_path = "./results", env_file =
 #' @param script_path Path to R script to execute (default: "codeToRun.R")
 #' @return Exit status (0 = success, non-zero = failure)
 #' @export
+#'
+#' @examples
+#' \dontrun{
+#' library(OmopStudyBuilder)
+#' runStudy(image_name = "my-study")
+#' }
 runStudy <- function(image_name = NULL, results_path = "./results", env_file = NULL,
                      data_path = NULL, script_path = "codeToRun.R") {
   ensureDocker()
