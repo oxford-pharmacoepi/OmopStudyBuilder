@@ -1,5 +1,5 @@
 # {{STUDY_TITLE}}
-<img src="https://img.shields.io/badge/Study%20Status-{{STUDY_STATUS}}-blue.svg" alt="Study Status: {{STUDY_STATUS}}">
+<img src="study-status.svg" alt="Study Status: {{STUDY_STATUS}}">
 
 - **Study title**: {{STUDY_TITLE}}
 - **Study start date**: {{STUDY_START}}

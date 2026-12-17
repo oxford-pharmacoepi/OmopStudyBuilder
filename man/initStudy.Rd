@@ -13,7 +13,8 @@ initStudy(
   studyDescription = NULL,
   repository = NULL,
   organisation = NULL,
-  private = TRUE
+  private = TRUE,
+  studyStatus = "Created"
 )
 }
 \arguments{
@@ -50,6 +51,9 @@ repository under your personal account. Only used when \code{repository} is prov
 
 \item{private}{Logical. If TRUE (default), creates a private GitHub repository.
 Only used when \code{repository} is provided.}
+
+\item{studyStatus}{Initial status for the study README. Must be one of
+`Created`, `Started`, `Active`, `Complete`, `Published`, or `Suspended`.}
 }
 \value{
 Project directory will be created
