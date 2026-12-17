@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="166" height="20" role="img" aria-label="Study Status: {{STATUS}}">
+  <title>Study Status: {{STATUS}}</title>
+  <clipPath id="r"><rect width="166" height="20" rx="3"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="81" height="20" fill="#555"/>
+    <rect x="81" width="85" height="20" fill="{{COLOR}}"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+    <text x="40.5" y="14">Study Status</text>
+    <text x="123.5" y="14">{{STATUS}}</text>
+  </g>
+</svg>

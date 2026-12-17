@@ -35,6 +35,8 @@
 #'
 #' @param private Logical. If TRUE (default), creates a private GitHub repository.
 #'   Only used when \code{repository} is provided.
+#' @param studyStatus Initial status for the study README. Must be one of
+#'   `Created`, `Started`, `Active`, `Complete`, `Published`, or `Suspended`.
 #'
 #' @returns Project directory will be created
 #' @export
@@ -77,7 +79,8 @@ initStudy <- function(directory,
                       studyDescription = NULL,
                       repository = NULL,
                       organisation = NULL,
-                      private = TRUE) {
+                      private = TRUE,
+                      studyStatus = "Created") {
   omopgenerics::assertLogical(diagnostics, length = 1)
   omopgenerics::assertLogical(study, length = 1)
   omopgenerics::assertCharacter(studyTitle, length = 1, null = TRUE)
@@ -86,6 +89,7 @@ initStudy <- function(directory,
   omopgenerics::assertCharacter(repository, length = 1, null = TRUE)
   omopgenerics::assertCharacter(organisation, length = 1, null = TRUE)
   omopgenerics::assertLogical(private, length = 1)
+  studyStatus <- normalizeStudyStatus(studyStatus)
 
   templateDirs <- c(
     if (isTRUE(diagnostics)) c("diagnosticsCode", "diagnosticsShiny"),
@@ -154,7 +158,7 @@ initStudy <- function(directory,
     STUDY_DESCRIPTION = studyDescription,
     STUDY_START = as.character(Sys.Date()),
     STUDY_END = "[Ongoing]",
-    STUDY_STATUS = "Started",
+    STUDY_STATUS = studyStatus,
     PUBLICATIONS = "[None yet]",
     FOLDER_STRUCTURE = folderStructure
   )
@@ -162,6 +166,7 @@ initStudy <- function(directory,
   # Prepare files to write
   readmeTemplate <- readLines(system.file("study-README.md", package = "OmopStudyBuilder"))
   readmeContent <- whisker::whisker.render(readmeTemplate, templateData)
+  writeStudyStatusBadge(directory, studyStatus)
 
   # Process INSTRUCTIONS template
   instructionsTemplateData <- list(
